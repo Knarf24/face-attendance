@@ -1,0 +1,44 @@
+/* Chalkboard Classroom look: chalkboard header in a wooden frame, pinned paper cards. Loads after style.css. */
+@font-face{font-family:"Cabin Sketch";src:url(fonts/cabin-sketch-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#e8dfcb;--card:#fffdf7;--text:#2a2f2b;--muted:#5f6359;--line:#d9cfba;--accent:#2f5240;--ok:#2f7a4d;--bad:#a8551b;--warn:#c98a12;--idle:#55605a;--slate:#2b4134;--wood:#8b5e34;--chalk:#f4f1e6;--chalky:#f3d77a}
+/* The classroom stays the same in dark mode. */
+@media (prefers-color-scheme:dark){:root{--bg:#e8dfcb;--card:#fffdf7;--text:#2a2f2b;--muted:#5f6359;--line:#d9cfba;--accent:#2f5240}}
+:root{color-scheme:light}
+body{font-family:"Patrick Hand",system-ui,sans-serif;font-size:18px;background:var(--bg) radial-gradient(circle at 20% 0,rgba(255,255,255,.35),transparent 50%);padding-top:22px}
+header{position:relative;background:var(--slate);color:var(--chalk);border:14px solid var(--wood);border-bottom-width:22px;border-radius:6px;padding:22px 30px 18px;margin-bottom:22px;
+ box-shadow:inset 0 0 60px rgba(0,0,0,.45),0 8px 18px rgba(60,40,20,.25);
+ background-image:radial-gradient(ellipse at 70% 30%,rgba(255,255,255,.07),transparent 55%),radial-gradient(ellipse at 15% 80%,rgba(255,255,255,.05),transparent 50%)}
+header::after{content:"";position:absolute;left:12%;bottom:-19px;width:70px;height:8px;background:var(--chalk);border-radius:3px;box-shadow:95px 0 0 #f3d77a,160px 0 0 #9fd1ad}
+header h1{font-family:"Cabin Sketch",cursive;font-weight:700;font-size:2.6rem;letter-spacing:.5px;color:var(--chalk);margin:0 0 6px;text-shadow:0 0 1px rgba(255,255,255,.6)}
+header .lead{font-size:1.2rem;color:#e4e7dc}header .lead b{color:var(--chalky);font-weight:400}
+header .py{color:#b9c9bc}
+header .privacy{background:rgba(255,255,255,.06);border:2px dashed rgba(244,241,230,.45);color:#e4e7dc;border-radius:4px}
+header .privacy b{color:var(--chalky);font-weight:400}
+.card{border:none;border-radius:4px;box-shadow:0 2px 0 #d8ccb0,0 10px 24px rgba(70,50,20,.12);position:relative}
+.card::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fb08f,#2f5240);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+h2,.how h2,.wide h2{font-family:"Cabin Sketch",cursive;font-weight:700;font-size:1.6rem;color:var(--slate)}
+button{font-family:"Patrick Hand",sans-serif;font-size:1.05rem;border-radius:6px}
+button.primary{background:var(--slate);border:3px solid var(--wood);color:var(--chalk);font-weight:400;font-size:1.25rem}
+button.secondary{border:2px solid var(--slate);color:var(--slate);background:transparent}
+.tab{border:2px solid var(--slate);font-family:"Patrick Hand"}.tab.active{background:var(--slate);border-color:var(--slate)}
+.stage{border:8px solid var(--wood);border-radius:4px}
+.banner{font-family:"Cabin Sketch",cursive;font-weight:700;border-radius:4px;border:8px solid var(--wood);font-size:1.5rem}
+.banner.ok{background:var(--slate);color:var(--chalk)}.banner.idle{background:#55605a}.banner.bad{background:#5b3b22}
+#out{border:8px solid var(--wood);border-radius:4px}
+.face{background:#fff;border:none;border-radius:2px;padding:8px 8px 12px;box-shadow:0 3px 10px rgba(0,0,0,.14);transform:rotate(-1.2deg)}
+.face:nth-child(even){transform:rotate(1.4deg)}
+.face.known{border-top:6px solid var(--ok)}.face.unknown{border-top:6px solid var(--warn)}
+.face b{font-size:1.1rem}
+.face img{width:100%;height:auto;aspect-ratio:1;border-radius:0}
+#reg{background:repeating-linear-gradient(#fffdf7 0 37px,#cfe0e8 37px 38px)}
+#reg th{font-family:"Cabin Sketch";color:var(--slate);border-bottom:3px solid var(--slate)}
+#reg td{border-bottom:none}
+#reg input[type=checkbox]{accent-color:var(--ok);width:22px;height:22px}
+.today{background:rgba(243,215,122,.35)!important}
+.group{background:#fff;border:2px dashed var(--line)}
+.loading.slim{background:var(--slate);color:var(--chalk)}
+@media (max-width:600px){.faces{grid-template-columns:1fr 1fr}.face img{width:100%;height:auto;aspect-ratio:1}}
+.date input,.face input,.group input{background:#fff;color:var(--text)}
+header .py,header .lead{margin-top:4px}
+@media (max-width:600px){header{padding:16px 16px 14px;border-width:10px;border-bottom-width:18px}header h1{font-size:1.9rem}header::after{bottom:-15px}}

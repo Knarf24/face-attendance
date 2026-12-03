@@ -5,11 +5,11 @@
 const APP = "face-attendance";
 const PYODIDE_VERSION = "dev"; // build_site.sh writes the real version here (from pyodide/package.json)
 const SHARED = "pyodide-" + PYODIDE_VERSION;
-const OWN = APP + "-files-v1";
+const OWN = APP + "-files-v2";
 const SLOW_MS = 4000;
 const OLD = []; // caches from the earlier version of this file
 
-const PRECACHE = ["./"]; // saved when the worker installs, so the app also opens offline
+const PRECACHE = ["./", "chalkboard.css", "fonts/cabin-sketch-latin-700-normal.woff2", "fonts/patrick-hand-latin-400-normal.woff2"]; // saved when the worker installs, so the app also opens offline
 const PY_CORE = ["pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 
 self.addEventListener("install", (e) => {
