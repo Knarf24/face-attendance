@@ -50,6 +50,7 @@ The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `doc
 
 - `attendance.py`: face detection, fingerprints, matching, clustering and drawing (plain Python, also runs on a normal install)
 - `register.py`: the class list and register that the web page calls
+- `tests/test_register.py`: offline tests for matching, grouping and the register (made-up fingerprints) and a check that the models load: `python tests/test_register.py`
 - `web/`: the page (`index.html`, `main.js` for the camera and storage, `style.css`) and the Pyodide runtime with OpenCV
 - `models/`: YuNet face detector and SFace face recognizer from the [OpenCV Model Zoo](https://github.com/opencv/opencv_zoo)
 - `build_site.sh` and `.github/workflows/pages.yml`: every push to `main` publishes to GitHub Pages
