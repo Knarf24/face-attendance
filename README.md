@@ -35,6 +35,17 @@ Built by combining four GeeksforGeeks Python projects:
 4. **Grouping:** DBSCAN-style clustering on cosine distance groups faces from several photos by person.
 5. **Register:** present / absent per date, manual corrections, attendance %, CSV export.
 
+## How it fits together
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/architecture-dark.svg">
+  <img src="docs/architecture/architecture-light.svg" alt="Face Attendance architecture: the teacher takes a webcam or class photo on the web page served by GitHub Pages. The page calls register.py, which keeps the class list and dated register and uses attendance.py to detect faces with YuNet, fingerprint them with SFace, match them to students and group new faces. The two ONNX models are loaded once. The register is saved only in the browser's localStorage, and an on-device cache keeps Python saved." width="640">
+</picture>
+
+Photos and face data never leave the device: the Python runs in the browser and the register is kept in local storage.
+Every box is linked to the code it describes in the [interactive version](https://frank-ncube-portfolio.vercel.app/architecture/face-attendance.html).
+The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `docs/architecture/architecture.archify.json`, checked against commit `c7cfe43`.
+
 ## Files
 
 - `attendance.py`: face detection, fingerprints, matching, clustering and drawing (plain Python, also runs on a normal install)

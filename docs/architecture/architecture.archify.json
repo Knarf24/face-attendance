@@ -1,0 +1,41 @@
+{
+  "schema_version": 1, "diagram_type": "architecture",
+  "meta": { "title": "Face Attendance: how it works", "output": "face-attendance.html", "quality_profile": "showcase", "locale": "en", "feedback_links": false,
+    "repository": { "url": "https://github.com/knarf24/face-attendance", "provider": "github", "link_mode": "web", "revision": "c7cfe438c7db3c69e9cadecaf044a9ab67ba5543" } },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "teacher", "type": "external", "label": "Teacher", "sublabel": "webcam or class photo",
+      "sources": [ { "path": "web/main.js", "line": 69, "end_line": 72 } ] },
+    { "id": "page", "type": "frontend", "label": "Web page", "sublabel": "main.js",
+      "explanation": "Handles the camera, drawing and browser storage only. Loads Pyodide, OpenCV, the two face models and the Python files, then calls register.py for every action.",
+      "sources": [ { "path": "web/main.js", "line": 1, "end_line": 24 }, { "path": "web/main.js", "line": 26, "end_line": 60, "label": "startPython" } ] },
+    { "id": "register", "type": "backend", "label": "register.py", "sublabel": "class list + dated register",
+      "explanation": "Keeps the students (names and face fingerprints), the dated register and the faces from the latest photo; exports and imports its whole state as JSON for the page to store.",
+      "sources": [ { "path": "register.py", "line": 1, "end_line": 18 } ] },
+    { "id": "engine", "type": "backend", "label": "attendance.py", "sublabel": "detect · fingerprint · match · group",
+      "explanation": "YuNet finds and counts faces, SFace turns each aligned face into 128 numbers, cosine similarity matches them to enrolled students (each at most once per photo), and DBSCAN-style clustering groups faces across photos.",
+      "sources": [ { "path": "attendance.py", "line": 41, "end_line": 55 }, { "path": "attendance.py", "line": 85, "end_line": 90, "label": "match" }, { "path": "attendance.py", "line": 117, "end_line": 122, "label": "cluster" } ] },
+    { "id": "models", "type": "database", "label": "YuNet + SFace models", "sublabel": "ONNX, OpenCV Model Zoo",
+      "sources": [ { "path": "web/main.js", "line": 5, "end_line": 8 }, { "path": "models" } ] },
+    { "id": "storage", "type": "database", "label": "Class register", "sublabel": "localStorage only",
+      "explanation": "Names, small face pictures, face fingerprints and attendance stay in this browser. Backup, restore and delete-everything buttons are on the page.",
+      "sources": [ { "path": "web/main.js", "line": 21, "end_line": 24 }, { "path": "web/main.js", "line": 44, "end_line": 46 } ] },
+    { "id": "cache", "type": "database", "label": "On-device cache", "sublabel": "sw.js + pyfast.js",
+      "sources": [ { "path": "web/sw.js", "line": 1, "end_line": 10 }, { "path": "web/pyfast.js", "line": 1, "end_line": 6 } ] },
+    { "id": "site", "type": "cloud", "label": "GitHub Pages", "sublabel": "built by Actions",
+      "sources": [ { "path": "build_site.sh", "line": 1, "end_line": 13 } ] }
+  ],
+  "boundaries": [ { "kind": "region", "label": "Runs in the browser; photos never leave the device", "wraps": ["page", "register", "engine", "storage", "cache"] } ],
+  "connections": [
+    { "id": "snap", "from": "teacher", "to": "page", "label": "photo", "variant": "emphasis" },
+    { "id": "serve", "from": "site", "to": "page", "label": "serves" },
+    { "id": "ask", "from": "page", "to": "register", "label": "take attendance", "variant": "emphasis" },
+    { "id": "use", "from": "register", "to": "engine", "label": "faces, match", "variant": "emphasis" },
+    { "id": "load", "from": "models", "to": "engine", "label": "loaded once" },
+    { "id": "save", "from": "page", "to": "storage", "label": "export_state" },
+    { "id": "keep", "from": "page", "to": "cache", "label": "registers" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Privacy", "items": ["Photos and face data never leave the device", "Ask for consent before enrolling anyone's face"] }
+  ]
+}
