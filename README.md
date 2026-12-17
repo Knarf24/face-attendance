@@ -16,14 +16,9 @@ It is written in **Python** (OpenCV + NumPy) and runs **inside your browser** wi
 > The page has *Download backup*, *Restore backup* and *Delete everything* buttons. Ask for consent
 > before enrolling anyone's face.
 
-Built by combining four GeeksforGeeks Python projects:
+## Tools used
 
-| GeeksforGeeks project | What it does here |
-|---|---|
-| [Face Detection with Webcam](https://www.geeksforgeeks.org/python/face-detection-using-python-and-opencv-with-webcam/) | Finds faces in the webcam or uploaded class photo with OpenCV |
-| [Count Number of Faces](https://www.geeksforgeeks.org/python/count-number-of-faces-using-python-opencv/) | Counts everyone in the photo (headcount vs. recognised) |
-| [Unsupervised Face Clustering Pipeline](https://www.geeksforgeeks.org/machine-learning/ml-unsupervised-face-clustering-pipeline/) | Groups faces from several photos by person, so the class list can be set up quickly |
-| [Simple Attendance Tracker](https://www.geeksforgeeks.org/python/simple-attendance-tracker-using-python/) | Dated register, attendance rate per student and CSV export |
+Python (running in the browser with Pyodide), OpenCV with the YuNet and SFace models, NumPy and JavaScript.
 
 ## How it works
 
@@ -83,4 +78,3 @@ The page shows straight away and Python starts in the background, so nothing wai
 
 - Face models: YuNet and SFace from the OpenCV Model Zoo (Apache 2.0 / MIT)
 - Python in the browser: Pyodide (MPL 2.0)
-- Project ideas: GeeksforGeeks

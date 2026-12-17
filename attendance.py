@@ -1,6 +1,6 @@
 """Core logic for Face-based Class Attendance: find, count, recognise and group faces.
 
-Combines four GeeksforGeeks Python projects:
+Features:
   * Face detection with OpenCV          -> YuNet face detector (cv2.FaceDetectorYN)
   * Count number of faces               -> len(faces) in every class photo
   * Unsupervised face clustering        -> SFace face embeddings + DBSCAN-style grouping
